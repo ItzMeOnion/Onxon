@@ -37,3 +37,10 @@ tasks.withType(JavaCompile).configureEach {
 java {
     withSourcesJar()
 }
+java { withSourcesJar() }
+
+tasks.register('printClasspath') {
+    doLast {
+        sourceSets.main.compileClasspath.files.each { println "CP: " + it }
+    }
+}
