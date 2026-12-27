@@ -23,7 +23,10 @@ jobs:
 
       - name: Show compile dependencies
         run: gradle dependencies --configuration compileClasspath --no-daemon > deps.txt 2>&1; grep -E "minecraft|mojang|fabric-loader|fabric-api|FAILED|Could not" deps.txt || true; tail -40 deps.txt
-
+      - name: Print compile classpath
+        run: |
+          gradle printClasspath --no-daemon 2>&1 | grep "CP:" | head -60 || true
+          find .gradle ~/.gradle -name "*minecraft*.jar" 2>/dev/null | head -20 || true
       - name: Clean build
         run: gradle clean build --no-daemon
 
