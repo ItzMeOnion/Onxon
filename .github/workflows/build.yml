@@ -16,10 +16,13 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Set up Gradle 8.14
+      - name: Set up Gradle 9.2.0
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.0
+
+      - name: Show compile dependencies
+        run: gradle dependencies --configuration compileClasspath --no-daemon > deps.txt 2>&1; grep -E "minecraft|mojang|fabric-loader|fabric-api|FAILED|Could not" deps.txt || true; tail -40 deps.txt
 
       - name: Clean build
         run: gradle clean build --no-daemon
