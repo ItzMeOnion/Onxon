@@ -41,6 +41,7 @@ java { withSourcesJar() }
 
 tasks.register('printClasspath') {
     doLast {
-        sourceSets.main.compileClasspath.files.each { println "CP: " + it }
+        configurations.modCompileClasspath.files.each { println "MOD: " + it }
+        configurations.compileClasspath.files.findAll { it.name.contains('minecraft') || it.name.contains('fabric') }.each { println "CP2: " + it }
     }
 }
